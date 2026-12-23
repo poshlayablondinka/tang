@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f6fb" />
+    <title>NdsCalc — Калькулятор НДС</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232f6fa4'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-size='18' font-weight='700' fill='white'%3EN%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="window" aria-label="Калькулятор НДС">
+      <header class="title-bar">
+        <h1>Калькулятор НДС</h1>
+        <span class="title-mark" aria-hidden="true">N</span>
+      </header>
+
+      <nav class="menu-bar" aria-label="Главное меню">
+        <div class="menu">
+          <button class="menu-button" id="file-menu-button" type="button" aria-expanded="false">
+            Файл
+          </button>
+          <div class="menu-popup" id="file-menu" hidden>
+            <button type="button" id="exit-button">Выход</button>
+          </div>
+        </div>
+        <div class="menu">
+          <button class="menu-button" id="help-menu-button" type="button" aria-expanded="false">
+            Справка
+          </button>
+          <div class="menu-popup" id="help-menu" hidden>
+            <button type="button" id="about-button">О программе</button>
+          </div>
+        </div>
+      </nav>
+
+      <form class="calculator" id="calculator-form" novalidate>
+        <div class="field-group">
+          <label for="amount">Сумма без НДС, ₽</label>
+          <input
+            id="amount"
+            name="amount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="0,00"
+            aria-describedby="amount-error"
+          />
+          <p class="field-error" id="amount-error" role="alert"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="rate">Ставка НДС</label>
+          <select id="rate" name="rate">
+            <option value="20">20%</option>
+            <option value="10">10%</option>
+            <option value="0">0%</option>
+          </select>
+        </div>
+
+        <button class="calculate-button" type="submit">Рассчитать</button>
+
+        <section class="results" aria-label="Результаты расчета" aria-live="polite">
+          <div class="result-row">
+            <span>Сумма НДС</span>
+            <output id="vat-result">0,00 ₽</output>
+          </div>
+          <div class="result-row result-total">
+            <span>Итого с НДС</span>
+            <output id="total-result">0,00 ₽</output>
+          </div>
+        </section>
+      </form>
+
+      <footer class="status-bar" id="status" role="status" aria-live="polite">
+        Готово
+      </footer>
+    </main>
+
+    <dialog class="about-dialog" id="about-dialog">
+      <h2>NdsCalc</h2>
+      <p>Калькулятор НДС</p>
+      <dl>
+        <div>
+          <dt>Версия</dt>
+          <dd>1.0</dd>
+        </div>
+        <div>
+          <dt>Автор</dt>
+          <dd>Куваева П.М.</dd>
+        </div>
+      </dl>
+      <button type="button" id="close-about-button">Закрыть</button>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
